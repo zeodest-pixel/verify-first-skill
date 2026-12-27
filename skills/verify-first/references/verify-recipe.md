@@ -1,24 +1,73 @@
-# Verify recipe — modelo por tipo de tarefa
+# Verify recipes
 
-Preencha antes de gerar. Sem verificador preenchido, não começa.
+Read only the section you need. Each gives: how to run, what to observe,
+what counts as failure.
 
-## Campos obrigatórios
-- Objetivo (resultado, não passos):
-- Categoria inteira ou ocorrência única:
-- Critérios de aceite com número:
-- Invariantes (o que nunca pode quebrar):
-- Como exercitar de ponta a ponta:
-- O que reprova:
-- Teto (tempo, custo, tentativas) e condição de parada:
-- Decisões reservadas ao humano:
-- Papéis: executor / avaliador / consultor / memória:
-- Medição antes e depois:
+## Contents
+Web · Mobile · Game · CLI/API · PDF/documents · Animation/video ·
+Data · ML training · Automation · Multi-agent · Project verify skill
 
-## Por tipo
-- Web/app: abrir no aparelho real, fluxo principal completo, latência medida, print.
-- PDF/documento: renderizar e olhar página por página, texto sem corte.
-- Animação/vídeo: vídeo lado a lado com a referência, frame a frame nos hits.
-- ML/treino: bateria fixa de perguntas, loss no log, checkpoint verificável, guarda de cota.
-- Automação: rodar em ambiente isolado, log de prova, botão de parar, idempotência.
-- Multiagente: um orquestrador, papéis distintos, equipe do tamanho do problema, bloqueio sobe com contexto, parcial não flooda.
-- Migração: medir CPU/memória/latência antes e depois, custo de fronteira incluído.
+## Web
+- Run: start the server, open a real or headless browser, do the user's flow.
+- Observe: screenshots at phone and desktop widths, console, network.
+- Fail: console error, broken layout, dead button, lost state on reload.
+
+## Mobile
+- Run: simulator, then a real device before wide release.
+- Observe: full flow, rotation, offline, app restart.
+- Fail: crash, clipped UI, data lost.
+
+## Game
+- Run: play start to lose/win, then restart.
+- Observe: controls (touch too if on phone), collisions, score, frame rate.
+- Fail: stuck state, unwinnable level, script errors in the log.
+
+## CLI/API
+- Run: the real command or request, valid and invalid input.
+- Observe: exit code or status, output, side effects.
+- Fail: success code on failure, partial write, secret in the logs.
+
+## PDF/documents
+- Run: render every page to images and look at them.
+- Observe: overflow, fonts, page breaks, totals, links, names.
+- Fail: cut text, blank page, figure that disagrees with the source.
+
+## Animation/video
+- Run: render and view frames, side by side with the reference if any.
+- Observe: timing, first and last frame, loop seam.
+- Fail: jumps, missing assets, wrong duration.
+
+## Data
+- Run: the pipeline on a sample, then on the full set.
+- Observe: row counts in and out, nulls, duplicates, totals reconciled.
+- Fail: unexplained row loss or changed totals.
+
+## ML training
+- Run: overfit a tiny batch first; hold out data never used in training.
+- Observe: train and validation loss, fixed prompt set, checkpoint reload.
+- Fail: loss not falling, resume does not restore state, leaked test data.
+
+## Automation
+- Run: dry run, then one real item.
+- Observe: logs, what changed, behavior on the second run.
+- Fail: duplicates on rerun, silent failure, no way to stop it.
+
+## Multi-agent
+- Run: compare against a single agent on the same task and budget.
+- Observe: quality, time, tokens, conflicting edits.
+- Fail: no gain over one agent.
+
+## Project verify skill
+For a repo you will revisit, offer to save `.claude/skills/verify/SKILL.md`:
+
+```markdown
+---
+name: verify
+description: Test changes in <project> end to end. Use before saying a change works.
+---
+Start: <command>
+Exercise: <main flows>
+Try to break: <edge cases>
+Pass means: <observable results>
+Never do without asking: <actions>
+```
