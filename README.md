@@ -1,37 +1,36 @@
-# verify-first
+# verify-first — verificadores primeiro
 
-**Verificadores primeiro** — uma skill aberta (MIT) para agentes de IA que programam.
+Skill aberta (MIT) pra qualquer agente de IA: **sem verificador, não existe pronto.**
 
-Regra central: **sem verificador, não existe "pronto".** Autonomia se ganha com
-checagens que pegam problema melhor que revisão manual, não com confiança no modelo.
-
-Inspirada nas dicas públicas de Boris Cherny (criador do Claude Code, dez/2026):
-dê o objetivo, não o passo a passo; monte os verificadores antes de gerar;
-exercite o resultado de ponta a ponta; meça e expanda aos poucos.
-Texto original, sem cópia.
+Edição completa, baseada nas 12 dicas públicas de Boris Cherny (criador do
+Claude Code, dez/2026) **e no podcast inteiro** Lex Fridman #507 com Boris
+Cherny e Katelyn Lesse (2h33, transcrição lida por completo em 2026-12-27).
+Texto original adaptado; números citados pelos falantes são alegações deles,
+sem auditoria independente.
 
 ## Instalar
+Clone e copie a pasta da skill pra pasta de skills do seu agente:
 
-### Claude Code / agentes compatíveis com skills
 ```bash
 git clone https://github.com/zeodest-pixel/verify-first-skill.git
-cp -r verify-first-skill/skills/verify-first ~/.claude/skills/
+cp -r verify-first-skill/skills/verify-first ~/.claude/skills/   # ou a pasta do seu agente
 ```
-Ou copie a pasta `skills/verify-first` para a pasta de skills do seu agente
-(`.claude/skills/` no projeto, ou equivalente).
 
-### Qualquer outra IA
-Cole o conteúdo de `skills/verify-first/SKILL.md` nas instruções do seu agente.
+Sem agente com skills? Cole o conteúdo de `skills/verify-first/SKILL.md`
+no prompt de sistema da sua IA. Funciona igual.
 
-## Usar
-Peça: *"usa verify-first: objetivo X, prova exigida Y"* — ou deixe a skill
-disparar sozinha em tarefas com artefato (código, site, app, PDF, animação).
+## O que tem dentro
+- `skills/verify-first/SKILL.md` — workflow completo: objetivo sem passo a
+  passo, categoria inteira, critérios com número, invariantes, verificadores
+  antes de gerar, prova de ponta a ponta, cerca de permissões, medição sem
+  achismo, andaime que sai, multiagente com token tendo emprego.
+- `skills/verify-first/references/verify-recipe.md` — modelo por tipo de tarefa.
+- `skills/verify-first/scripts/check_skill.py` — validador da skill.
+- `examples/exemplo-uso.md` — exemplo de uso.
 
-## Estrutura
-- `skills/verify-first/SKILL.md` — a skill
-- `skills/verify-first/references/verify-recipe.md` — modelo de receita por tipo de tarefa
-- `skills/verify-first/scripts/check_skill.py` — validador da skill
-- `examples/` — exemplos de uso
+## Regra central
+Autonomia se ganha com verificador que pega mais erro que revisão manual.
+Humano escolhe problema, desenho e trade-off. IA executa, testa, corrige e
+repete até provar. Quem constrói não aprova sozinho o que importa.
 
-## Licença
-MIT — usa, copia, modifica e vende, só mantém o aviso de copyright.
+Licença: MIT. Usa, copia, modifica, vende, sem pedir. Só mantém o aviso.
