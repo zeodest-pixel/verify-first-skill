@@ -1,29 +1,24 @@
-# Verify recipe — fill one per task type
+# Verify recipe — modelo por tipo de tarefa
 
-Task type: ____  Owner: ____  Updated: ____
+Preencha antes de gerar. Sem verificador preenchido, não começa.
 
-## Goal (not steps)
-Objective + evidence source + scope + cadence:
+## Campos obrigatórios
+- Objetivo (resultado, não passos):
+- Categoria inteira ou ocorrência única:
+- Critérios de aceite com número:
+- Invariantes (o que nunca pode quebrar):
+- Como exercitar de ponta a ponta:
+- O que reprova:
+- Teto (tempo, custo, tentativas) e condição de parada:
+- Decisões reservadas ao humano:
+- Papéis: executor / avaliador / consultor / memória:
+- Medição antes e depois:
 
-## Acceptance criteria (numbers)
-- [ ] Target 1: ____ (measured how: ____)
-- [ ] Target 2: ____
-
-## Checkers (must be able to say NO)
-- Tests: `____`
-- Lint/format/types: `____`
-- Build: `____`
-- Security/privacy: `____`
-- CI gate blocks merge: yes/no
-
-## End-to-end proof
-How to run the real thing (simulator/browser/Docker/phone/render):
-What to observe (screen, video side-by-side, log line, metric):
-What counts as FAIL:
-
-## Reserved human decisions
-Architecture / product / spending / posting / accounts:
-
-## Metrics to watch
-Revert rate, escaped defects, substantive review comments.
-If they rise: drop one autonomy level, strengthen checkers.
+## Por tipo
+- Web/app: abrir no aparelho real, fluxo principal completo, latência medida, print.
+- PDF/documento: renderizar e olhar página por página, texto sem corte.
+- Animação/vídeo: vídeo lado a lado com a referência, frame a frame nos hits.
+- ML/treino: bateria fixa de perguntas, loss no log, checkpoint verificável, guarda de cota.
+- Automação: rodar em ambiente isolado, log de prova, botão de parar, idempotência.
+- Multiagente: um orquestrador, papéis distintos, equipe do tamanho do problema, bloqueio sobe com contexto, parcial não flooda.
+- Migração: medir CPU/memória/latência antes e depois, custo de fronteira incluído.
